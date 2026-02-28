@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  training-server:
+    build: .
+    container_name: llm-training-server
+    runtime: nvidia
+    network_mode: host
+    volumes:
+      - ./models:/models
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - TRAINING_TOKEN=${TRAINING_TOKEN}
+      - TF_FORCE_GPU_ALLOW_GROWTH=true
+    restart: unless-stopped
